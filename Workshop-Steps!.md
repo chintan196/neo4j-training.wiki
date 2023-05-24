@@ -2,16 +2,31 @@ Load the sample **Movies** Graph and follow along!
 
 Creating **John Doe** (if you do not have **CONSTRAINTS** defined, CREATE will **not** ensure uniqueness)
 ```
-CREATE (:Person {name: "John Doe"});
+CREATE (:Person {name: "John Doe", born: 1990});
+```
+
+Finding **John Doe**
+```
+MATCH (p:Person {name: "John Doe"})
+RETURN p;
 ```
 
 Attaching **John Doe** to **The Matrix**
 ```
 MATCH (m:Movie {title: "The Matrix"})
-CREATE pattern=(:Person {name: "John Doe"})-[:ACTED_IN
+MATCH (p:Person {name: "John Doe"})
+CREATE pattern=(p)-[:ACTED_IN
 {roles: ["Himself"]}]->(m)
 RETURN pattern;
 ```
+
+Describing **John Doe** and movies he acted in
+```
+MATCH (p:Person {name: "John Doe"})-[a:ACTED_IN]->(m:Movie)
+RETURN p,a,m;
+```
+
+
 Deleting **John Doe** and its relationship
 ```
 MATCH (p:Person {name: "John Doe"})
@@ -143,6 +158,7 @@ RETURN hanks, m1, coActors, m2, cruise
 
 
 Map projection** (+ **pattern comprehension**)
+List all movies with its cast (actors), directors, producers, script writers and reviewers
 ```
 MATCH (m:Movie)
 WHERE EXISTS(()-[:REVIEWED]->(m))
